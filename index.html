@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ConnectHub | Meet in the Middle</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Primary">
+      <a class="brand" href="#">
+        <span class="brand-mark">CH</span>
+        <span>ConnectHub</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#exchange">Exchange</a>
+        <a href="#middle">Middle</a>
+        <a href="#host">Host</a>
+      </nav>
+      <a class="top-action" href="#host">Post activity</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Sabbath day circles</p>
+          <h1 id="page-title">Meet in the middle for shared rest, meals, walks, and meaning.</h1>
+          <p class="hero-text">
+            A calm place to trade invitations: bring a dish, offer a ride, join a study, host a table,
+            or find someone halfway for a Sabbath-friendly activity.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#exchange">Find a match</a>
+            <a class="button secondary" href="#middle">Pick a midpoint</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/gathering-map.svg" alt="" />
+        </div>
+      </section>
+
+      <section class="quick-panel" aria-label="Community snapshot">
+        <div>
+          <strong>42</strong>
+          <span>open invites</span>
+        </div>
+        <div>
+          <strong>18</strong>
+          <span>activity swaps</span>
+        </div>
+        <div>
+          <strong>9</strong>
+          <span>midpoint meetups</span>
+        </div>
+        <div>
+          <strong>Fri-Sat</strong>
+          <span>rest-first rhythm</span>
+        </div>
+      </section>
+
+      <section class="section-shell" id="exchange" aria-labelledby="exchange-title">
+        <div class="section-heading">
+          <p class="eyebrow">Activity exchange</p>
+          <h2 id="exchange-title">Offer one thing. Receive another.</h2>
+        </div>
+        <div class="filter-row" role="list" aria-label="Activity filters">
+          <button class="chip active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="meal">Meal</button>
+          <button class="chip" type="button" data-filter="study">Study</button>
+          <button class="chip" type="button" data-filter="walk">Walk</button>
+          <button class="chip" type="button" data-filter="service">Service</button>
+          <button class="chip" type="button" data-filter="music">Music</button>
+        </div>
+        <div class="activity-grid" id="activityGrid"></div>
+      </section>
+
+      <section class="middle-band" id="middle" aria-labelledby="middle-title">
+        <div class="section-heading">
+          <p class="eyebrow">Meet me in the middle</p>
+          <h2 id="middle-title">Find a fair place between two starting points.</h2>
+        </div>
+        <form class="midpoint-tool" id="midpointForm">
+          <label>
+            Your area
+            <input name="firstArea" type="text" value="Northside" />
+          </label>
+          <label>
+            Their area
+            <input name="secondArea" type="text" value="Riverside" />
+          </label>
+          <label>
+            Activity
+            <select name="activity">
+              <option>Shared meal</option>
+              <option>Quiet walk</option>
+              <option>Study circle</option>
+              <option>Volunteer hour</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Suggest midpoint</button>
+        </form>
+        <div class="midpoint-result" id="midpointResult" aria-live="polite"></div>
+      </section>
+
+      <section class="section-shell split" id="host" aria-labelledby="host-title">
+        <div class="host-copy">
+          <p class="eyebrow">Open a circle</p>
+          <h2 id="host-title">Post a Sabbath-friendly exchange.</h2>
+          <p>
+            Keep it simple: name what you can offer, what you are looking for, and the kind of setting
+            that would feel respectful for everyone.
+          </p>
+        </div>
+        <form class="post-form" id="postForm">
+          <label>
+            I can offer
+            <input name="offer" type="text" placeholder="Soup, a ride, guitar, a spare seat" required />
+          </label>
+          <label>
+            I am hoping for
+            <input name="seeking" type="text" placeholder="Company, study, childcare swap" required />
+          </label>
+          <label>
+            Sabbath window
+            <select name="window">
+              <option>Friday evening</option>
+              <option>Saturday morning</option>
+              <option>Saturday afternoon</option>
+              <option>Saturday evening</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Add invite</button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ConnectHub</span>
+      <span>Community-led meetups for rest, welcome, and shared activity.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
